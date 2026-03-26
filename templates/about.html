@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MediSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#080d14;--surface:#0e1521;--surface2:#131d2e;
+      --border:rgba(56,139,253,.12);--border2:rgba(56,139,253,.25);
+      --accent:#38bdf8;--accent2:#0ea5e9;--green:#34d399;
+      --amber:#fbbf24;--red:#f87171;--text:#e2eaf5;
+      --text-dim:#6b8cae;--text-dimmer:#3a5068;
+      --glow:rgba(56,189,248,.08);
+      --font-display:'DM Serif Display',serif;
+      --font-body:'DM Sans',sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(56,139,253,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(56,139,253,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:rgba(8,13,20,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .nav-logo .pulse{width:10px;height:10px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite;box-shadow:0 0 0 0 rgba(56,189,248,.6)}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}70%{box-shadow:0 0 0 8px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+    .nav-logo span{font-family:var(--font-display);font-size:1.3rem;color:var(--text)}
+    .nav-links{display:flex;gap:8px}
+    .nav-links a{color:var(--text-dim);text-decoration:none;padding:6px 14px;border-radius:8px;font-size:.875rem;font-weight:500;transition:all .2s}
+    .nav-links a:hover{color:var(--text);background:var(--glow)}
+    .nav-links a.active{color:var(--accent)}
+
+    /* PAGE HERO */
+    .page-hero{position:relative;padding:80px 40px 56px;max-width:860px;margin:0 auto;text-align:center;z-index:1}
+    .page-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(56,189,248,.07) 0%,transparent 70%);pointer-events:none}
+    .page-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:999px;padding:6px 16px;font-size:.8rem;font-family:var(--font-mono);color:var(--accent);letter-spacing:.5px;margin-bottom:24px;animation:fadeUp .6s ease both}
+    .page-hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.1;color:#fff;margin-bottom:16px;animation:fadeUp .6s .1s ease both}
+    .page-hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-hero p{font-size:1.05rem;color:var(--text-dim);max-width:540px;margin:0 auto;animation:fadeUp .6s .2s ease both}
+
+    /* LAYOUT */
+    .container{max-width:1100px;margin:0 auto;padding:0 40px 100px;position:relative;z-index:1}
+    .section-label{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+    .section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);color:#fff;margin-bottom:10px}
+    .section-sub{color:var(--text-dim);max-width:520px;margin-bottom:36px;font-size:.95rem}
+
+    /* MISSION */
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:64px}
+    .mission-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;transition:border-color .3s,transform .3s;animation:fadeUp .6s ease both}
+    .mission-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+    .mission-icon{font-size:2.2rem;margin-bottom:16px}
+    .mission-title{font-family:var(--font-display);font-size:1.5rem;color:#fff;margin-bottom:12px}
+    .mission-text{color:var(--text-dim);font-size:.95rem;line-height:1.75}
+
+    /* FEATURES */
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:72px}
+    .feature-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .25s}
+    .feature-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+    .feature-icon-wrap{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px}
+    .fi-blue {background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.2)}
+    .fi-green{background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.2)}
+    .fi-amber{background:rgba(251,191,36,.1);  border:1px solid rgba(251,191,36,.2)}
+    .fi-red  {background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2)}
+    .fi-teal {background:rgba(45,212,191,.1);  border:1px solid rgba(45,212,191,.2)}
+    .feature-title{font-weight:600;font-size:1rem;color:#fff;margin-bottom:8px}
+    .feature-text{font-size:.875rem;color:var(--text-dim);line-height:1.65}
+
+    /* MODEL STATS */
+    .model-stats{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;margin-bottom:64px;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr 1px 1fr;align-items:center}
+    .ms-divider{background:var(--border);height:60px}
+    .ms-item{text-align:center;padding:0 20px}
+    .ms-num{display:block;font-family:var(--font-mono);font-size:2rem;font-weight:500;color:var(--accent);margin-bottom:4px}
+    .ms-label{font-size:.75rem;color:var(--text-dimmer);text-transform:uppercase;letter-spacing:1px}
+
+    /* TECH */
+    .tech-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:64px}
+    .tech-pill{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-family:var(--font-mono);font-size:.82rem;color:var(--text-dim);transition:all .2s}
+    .tech-pill:hover{border-color:var(--border2);color:var(--text)}
+    .tech-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+    /* DISCLAIMER */
+    .disclaimer-box{background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.15);border-radius:14px;padding:24px 28px;display:flex;gap:16px;align-items:flex-start;margin-bottom:48px}
+    .disclaimer-box .icon{font-size:1.3rem;flex-shrink:0}
+    .disclaimer-box p{font-size:.9rem;color:var(--text-dim);line-height:1.7}
+    .disclaimer-box strong{color:var(--amber)}
+
+    /* CTA */
+    .cta-section{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(52,211,153,.04));border:1px solid rgba(56,189,248,.18);border-radius:20px;padding:56px 48px;text-align:center;margin-bottom:48px}
+    .cta-section h2{font-family:var(--font-display);font-size:2.2rem;color:#fff;margin-bottom:14px}
+    .cta-section p{color:var(--text-dim);margin-bottom:32px}
+    .btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent2),#0284c7);color:#fff;border:none;border-radius:12px;padding:14px 32px;font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s;box-shadow:0 4px 20px rgba(14,165,233,.3)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,165,233,.45)}
+
+    footer{border-top:1px solid var(--border);padding:32px 40px;text-align:center;color:var(--text-dimmer);font-size:.8rem;position:relative;z-index:1}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+    @media(max-width:768px){
+      nav{padding:0 20px}.container{padding:0 20px 60px}.page-hero{padding:60px 20px 40px}
+      .mission-grid,.features-grid{grid-template-columns:1fr}
+      .model-stats{grid-template-columns:1fr 1fr;gap:24px}.ms-divider{display:none}
+      .cta-section{padding:36px 24px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><div class="pulse"></div><span>MediSense</span></a>
+  <div class="nav-links">
+    <a href="/">Diagnose</a>
+    <a href="/about" class="active">About</a>
+    <a href="/blog">Blog</a>
+    <a href="/contact">Contact</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-badge">⬡ About MediSense</div>
+  <h1>Built for <em>Smarter</em><br/>Health Decisions</h1>
+  <p>MediSense combines machine learning with curated medical knowledge to give you personalised, actionable health insights — instantly.</p>
+</section>
+
+<div class="container">
+
+  <div class="mission-grid">
+    <div class="mission-card" style="animation-delay:.1s">
+      <div class="mission-icon">🎯</div>
+      <div class="mission-title">Our Mission</div>
+      <div class="mission-text">To democratise access to health intelligence by making AI-powered disease prediction and personalised medical recommendations available to everyone — regardless of geography or resources.</div>
+    </div>
+    <div class="mission-card" style="animation-delay:.2s">
+      <div class="mission-icon">🔭</div>
+      <div class="mission-title">Our Vision</div>
+      <div class="mission-text">A world where every person has a smart, private, and reliable health companion in their pocket — one that helps them understand their body, act early, and live better every day.</div>
+    </div>
+  </div>
+
+  <div class="section-label">What we offer</div>
+  <div class="section-title">Everything You Need,<br/>Nothing You Don't</div>
+  <p class="section-sub">MediSense delivers six types of intelligent, tailored recommendations based on your unique symptom profile.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-blue">🔬</div>
+      <div class="feature-title">Disease Prediction</div>
+      <div class="feature-text">Our SVM model analyses 132 symptom flags to predict from 41 possible diseases with ~96% accuracy.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-blue">💊</div>
+      <div class="feature-title">Medication Guide</div>
+      <div class="feature-text">Receive the top 5 most relevant medicines for your predicted condition, curated from clinical datasets.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-green">🥗</div>
+      <div class="feature-title">Personalised Diet</div>
+      <div class="feature-text">Dietary recommendations tailored to your diagnosis — what to eat, what to avoid, and why it matters.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-red">⚠️</div>
+      <div class="feature-title">Precautions</div>
+      <div class="feature-text">Four critical precautionary measures per condition so you can act immediately while seeking professional care.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-amber">🏋️</div>
+      <div class="feature-title">Workout Advice</div>
+      <div class="feature-text">Condition-specific exercise guidance that supports recovery and improves long-term health outcomes.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon-wrap fi-teal">📖</div>
+      <div class="feature-title">Disease Education</div>
+      <div class="feature-text">Plain-language descriptions of every disease so you understand what's happening and can have informed conversations with your doctor.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Model performance</div>
+  <div class="section-title" style="margin-bottom:32px">The Numbers Behind<br/>the Intelligence</div>
+  <div class="model-stats">
+    <div class="ms-item"><span class="ms-num">~96%</span><span class="ms-label">SVM Accuracy</span></div>
+    <div class="ms-divider"></div>
+    <div class="ms-item"><span class="ms-num">132</span><span class="ms-label">Symptom Features</span></div>
+    <div class="ms-divider"></div>
+    <div class="ms-item"><span class="ms-num">41</span><span class="ms-label">Disease Classes</span></div>
+    <div class="ms-divider"></div>
+    <div class="ms-item"><span class="ms-num">5+</span><span class="ms-label">Rec. Categories</span></div>
+  </div>
+
+  <div class="section-label">Technology</div>
+  <div class="section-title" style="margin-bottom:8px">Built With</div>
+  <p class="section-sub">A lean, production-ready stack chosen for speed, reliability, and scientific rigour.</p>
+  <div class="tech-row">
+    <div class="tech-pill"><span class="tech-dot" style="background:#38bdf8"></span>Python 3.10+</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#34d399"></span>Flask 2.3</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#fbbf24"></span>scikit-learn 1.3</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#f87171"></span>NumPy / Pandas</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#a78bfa"></span>SVM (RBF Kernel)</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#2dd4bf"></span>Jinja2 Templates</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#fb923c"></span>Gunicorn</div>
+    <div class="tech-pill"><span class="tech-dot" style="background:#e2e8f0"></span>Vanilla JS</div>
+  </div>
+
+  <div class="disclaimer-box">
+    <div class="icon">⚕️</div>
+    <p><strong>Medical Disclaimer:</strong> MediSense is an educational and informational tool powered by machine learning. It is <strong>not</strong> a substitute for professional medical advice, diagnosis, or treatment. Always seek the guidance of a qualified healthcare provider regarding any medical condition.</p>
+  </div>
+
+  <div class="cta-section">
+    <h2>Ready to Try MediSense?</h2>
+    <p>Enter your symptoms and get your personalised health report in seconds.</p>
+    <a href="/" class="btn-primary">
+      Start Diagnosis
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+  </div>
+
+</div>
+<footer>MediSense &mdash; Powered by Machine Learning &nbsp;·&nbsp; Not a substitute for professional medical advice</footer>
+</body>
+</html>

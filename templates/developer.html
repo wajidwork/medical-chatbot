@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer — MediSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#080d14;--surface:#0e1521;--surface2:#131d2e;--border:rgba(56,139,253,.12);--border2:rgba(56,139,253,.25);--accent:#38bdf8;--accent2:#0ea5e9;--green:#34d399;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;--teal:#2dd4bf;--text:#e2eaf5;--text-dim:#6b8cae;--text-dimmer:#3a5068;--glow:rgba(56,189,248,.08);--font-display:'DM Serif Display',serif;--font-body:'DM Sans',sans-serif;--font-mono:'JetBrains Mono',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(56,139,253,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(56,139,253,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}70%{box-shadow:0 0 0 8px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+
+    /* ── NAV ── */
+    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:rgba(8,13,20,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .pulse-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite;box-shadow:0 0 0 0 rgba(56,189,248,.6)}
+    .nav-logo span{font-family:var(--font-display);font-size:1.3rem;color:var(--text)}
+    .nav-links{display:flex;gap:8px}
+    .nav-links a{color:var(--text-dim);text-decoration:none;padding:6px 14px;border-radius:8px;font-size:.875rem;font-weight:500;transition:all .2s}
+    .nav-links a:hover{color:var(--text);background:var(--glow)}
+    .nav-links a.active{color:var(--accent)}
+
+    /* ── HERO ── */
+    .hero{position:relative;padding:80px 40px 64px;max-width:1100px;margin:0 auto;z-index:1}
+    .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(56,189,248,.07) 0%,transparent 70%);pointer-events:none}
+
+    .hero-inner{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center}
+
+    .hero-label{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;animation:fadeUp .6s ease both}
+    .hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4rem);line-height:1.1;color:#fff;margin-bottom:16px;animation:fadeUp .6s .1s ease both}
+    .hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-role{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:999px;padding:6px 18px;font-family:var(--font-mono);font-size:.8rem;color:var(--accent);margin-bottom:20px;animation:fadeUp .6s .05s ease both}
+    .hero-role .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green)}
+    .hero-bio{color:var(--text-dim);font-size:1rem;line-height:1.8;margin-bottom:28px;animation:fadeUp .6s .2s ease both}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+    .btn-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--accent2),#0284c7);color:#fff;border:none;border-radius:12px;padding:13px 26px;font-family:var(--font-body);font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s;box-shadow:0 4px 20px rgba(14,165,233,.3)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,165,233,.45)}
+    .btn-outline{display:inline-flex;align-items:center;gap:9px;background:none;color:var(--text-dim);border:1px solid var(--border);border-radius:12px;padding:12px 24px;font-family:var(--font-body);font-size:.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all .25s}
+    .btn-outline:hover{color:var(--text);border-color:var(--border2)}
+
+    /* Avatar card */
+    .avatar-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px;text-align:center;position:relative;overflow:hidden;animation:fadeUp .6s .15s ease both;transition:border-color .3s}
+    .avatar-card:hover{border-color:var(--border2)}
+    .avatar-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(56,189,248,.06) 0%,transparent 60%);pointer-events:none}
+    .avatar-ring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--green));padding:3px;margin:0 auto 20px;animation:float 4s ease infinite}
+    .avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:3rem}
+    .avatar-name{font-family:var(--font-display);font-size:1.4rem;color:#fff;margin-bottom:4px}
+    .avatar-title{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);margin-bottom:20px}
+    .avatar-stats{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;margin-bottom:20px}
+    .as-divider{background:var(--border)}
+    .as-item{padding:10px 8px;text-align:center}
+    .as-num{display:block;font-family:var(--font-mono);font-size:1.3rem;font-weight:500;color:var(--accent)}
+    .as-label{font-size:.7rem;color:var(--text-dimmer);text-transform:uppercase;letter-spacing:.8px}
+    .social-row{display:flex;gap:10px;justify-content:center}
+    .social-btn{width:38px;height:38px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);text-decoration:none;font-size:1rem;transition:all .2s}
+    .social-btn:hover{border-color:var(--border2);color:var(--accent);transform:translateY(-2px)}
+
+    /* ── CONTAINER ── */
+    .container{max-width:1100px;margin:0 auto;padding:0 40px 100px;position:relative;z-index:1}
+    .section-label{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+    .section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);color:#fff;margin-bottom:10px}
+    .section-sub{color:var(--text-dim);max-width:540px;margin-bottom:40px;font-size:.95rem}
+
+    /* ── STORY SECTIONS ── */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:64px}
+    .story-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;transition:border-color .3s,transform .3s;animation:fadeUp .6s ease both}
+    .story-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+    .story-icon{font-size:2.2rem;margin-bottom:18px}
+    .story-title{font-family:var(--font-display);font-size:1.4rem;color:#fff;margin-bottom:12px}
+    .story-text{color:var(--text-dim);font-size:.95rem;line-height:1.8}
+
+    /* ── EXPERTISE ── */
+    .expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:64px}
+    .exp-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .25s}
+    .exp-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+    .exp-icon-wrap{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px}
+    .ei-blue  {background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.2)}
+    .ei-green {background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.2)}
+    .ei-amber {background:rgba(251,191,36,.1);  border:1px solid rgba(251,191,36,.2)}
+    .ei-purple{background:rgba(167,139,250,.1); border:1px solid rgba(167,139,250,.2)}
+    .ei-red   {background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.2)}
+    .ei-teal  {background:rgba(45,212,191,.1);  border:1px solid rgba(45,212,191,.2)}
+    .exp-title{font-weight:600;color:#fff;font-size:.95rem;margin-bottom:8px}
+    .exp-text{font-size:.85rem;color:var(--text-dim);line-height:1.65}
+
+    /* ── SKILLS ── */
+    .skills-section{margin-bottom:64px}
+    .skill-group{margin-bottom:28px}
+    .skill-group-label{font-family:var(--font-mono);font-size:.72rem;color:var(--text-dimmer);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-tag{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 16px;font-family:var(--font-mono);font-size:.8rem;color:var(--text-dim);transition:all .2s}
+    .skill-tag:hover{border-color:var(--border2);color:var(--text)}
+    .skill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+    /* ── TIMELINE ── */
+    .timeline{position:relative;margin-bottom:64px;padding-left:32px}
+    .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),var(--green),transparent)}
+    .tl-item{position:relative;margin-bottom:36px}
+    .tl-item:last-child{margin-bottom:0}
+    .tl-dot{position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);flex-shrink:0}
+    .tl-dot.green{border-color:var(--green)}
+    .tl-dot.amber{border-color:var(--amber)}
+    .tl-year{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .tl-year.green{color:var(--green)}.tl-year.amber{color:var(--amber)}
+    .tl-title{font-weight:600;color:#fff;font-size:1rem;margin-bottom:4px}
+    .tl-org{font-size:.85rem;color:var(--text-dim);margin-bottom:8px}
+    .tl-desc{font-size:.875rem;color:var(--text-dimmer);line-height:1.7}
+
+    /* ── QUOTE ── */
+    .quote-card{background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(52,211,153,.03));border:1px solid rgba(56,189,248,.18);border-radius:20px;padding:48px;text-align:center;margin-bottom:64px;position:relative;overflow:hidden}
+    .quote-card::before{content:'❝';position:absolute;top:-20px;left:32px;font-size:8rem;color:rgba(56,189,248,.06);font-family:serif;line-height:1}
+    .quote-text{font-family:var(--font-display);font-size:1.5rem;color:#fff;line-height:1.5;margin-bottom:16px;position:relative;z-index:1}
+    .quote-author{font-family:var(--font-mono);font-size:.82rem;color:var(--text-dim)}
+
+    /* ── CTA ── */
+    .cta-section{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(52,211,153,.04));border:1px solid rgba(56,189,248,.18);border-radius:20px;padding:56px 48px;text-align:center}
+    .cta-section h2{font-family:var(--font-display);font-size:2.2rem;color:#fff;margin-bottom:14px}
+    .cta-section p{color:var(--text-dim);margin-bottom:32px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    footer{border-top:1px solid var(--border);padding:32px 40px;text-align:center;color:var(--text-dimmer);font-size:.8rem;position:relative;z-index:1}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+    @media(max-width:960px){
+      nav{padding:0 20px}.container{padding:0 20px 60px}
+      .hero{padding:60px 20px 40px}.hero-inner{grid-template-columns:1fr}
+      .avatar-card{max-width:360px;margin:0 auto}
+      .story-grid,.expertise-grid{grid-template-columns:1fr}
+      .cta-section{padding:36px 24px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><div class="pulse-dot"></div><span>MediSense</span></a>
+  <div class="nav-links">
+    <a href="/">Diagnose</a><a href="/about">About</a>
+    <a href="/blog">Blog</a><a href="/contact">Contact</a>
+    <a href="/developer" class="active">Developer</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">Meet the Developer</div>
+      <div class="hero-role"><span class="dot"></span>Available for Collaboration</div>
+      <h1>Wajid Ali,<br/><em>AI & ML</em><br/>Engineer</h1>
+      <p class="hero-bio">Hello, I'm Junaid Khan — an AI and Machine Learning Engineer with over 5 years of experience building intelligent systems that make a real difference in people's lives. My work lives at the intersection of cutting-edge research and practical, human-centred design.</p>
+      <div class="hero-btns">
+        <a href="/contact" class="btn-primary">
+          Get in Touch
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+        <a href="https://github.com/611noorsaeed" target="_blank" class="btn-outline">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.749 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub Profile
+        </a>
+      </div>
+    </div>
+
+    <!-- Avatar card -->
+    <div class="avatar-card">
+      <div class="avatar-ring">
+        <div class="avatar-inner">👨‍💻</div>
+      </div>
+      <div class="avatar-name">Wajid Ali</div>
+      <div class="avatar-title">AI & ML Engineer · MediSense Creator</div>
+      <div class="avatar-stats">
+        <div class="as-item">
+          <span class="as-num"></span>
+          <span class="as-label">Years Exp.</span>
+        </div>
+        <div class="as-divider"></div>
+        <div class="as-item">
+          <span class="as-num">20+</span>
+          <span class="as-label">Projects</span>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/611noorsaeed" target="_blank" class="social-btn" title="GitHub">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.749 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="/contact" class="social-btn" title="Email">✉️</a>
+        <a href="#" class="social-btn" title="LinkedIn">💼</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<div class="container">
+
+  <!-- Story -->
+  <div class="section-label">My journey</div>
+  <div class="section-title">The Story So Far</div>
+  <p class="section-sub">From academic curiosity to international AI projects — here's what drives me.</p>
+
+  <div class="story-grid">
+    <div class="story-card" style="animation-delay:.1s">
+      <div class="story-icon">🎓</div>
+      <div class="story-title">Academic Foundation</div>
+      <div class="story-text">With a strong academic background in computer science and a deep fascination for AI and ML, I embarked on a journey that has taken me across the globe. My education gave me the rigorous mathematical and statistical foundations that underpin every model I build today.</div>
+    </div>
+    <div class="story-card" style="animation-delay:.2s">
+      <div class="story-icon">🌍</div>
+      <div class="story-title">International Experience</div>
+      <div class="story-text">Over the years I've had the privilege of collaborating on international projects that have pushed the boundaries of what's possible in AI and ML — working with diverse teams, datasets, and problem domains that have made me a more well-rounded engineer.</div>
+    </div>
+    <div class="story-card" style="animation-delay:.3s">
+      <div class="story-icon">🏥</div>
+      <div class="story-title">Passion for Health Tech</div>
+      <div class="story-text">MediSense represents a convergence of my passion for AI and my dedication to improving healthcare accessibility. I believe AI has the potential to transform how we approach healthcare — making it more personalised, proactive, and available to all.</div>
+    </div>
+    <div class="story-card" style="animation-delay:.4s">
+      <div class="story-icon">✨</div>
+      <div class="story-title">Commitment to Excellence</div>
+      <div class="story-text">Whether developing predictive models, creating intelligent algorithms, or designing user-friendly interfaces, I strive for solutions that are both cutting-edge and user-centric. Technology should be accessible and beneficial to everyone — not just those with technical backgrounds.</div>
+    </div>
+  </div>
+
+  <!-- Expertise -->
+  <div class="section-label">What I do</div>
+  <div class="section-title">Areas of Expertise</div>
+  <p class="section-sub">Five years of focused work across the full AI/ML stack.</p>
+
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-blue">🧠</div>
+      <div class="exp-title">Machine Learning</div>
+      <div class="exp-text">Supervised, unsupervised, and reinforcement learning. Specialising in classification models — including the SVM powering MediSense — with rigorous evaluation and validation.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-purple">🔬</div>
+      <div class="exp-title">Deep Learning & NLP</div>
+      <div class="exp-text">Neural network architectures (CNNs, RNNs, Transformers) for computer vision and natural language processing tasks, including medical text analysis.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-green">📊</div>
+      <div class="exp-title">Data Science</div>
+      <div class="exp-text">End-to-end data pipelines: collection, cleaning, feature engineering, exploratory analysis, and visualisation. Turning messy real-world data into clean, usable insights.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-amber">🚀</div>
+      <div class="exp-title">MLOps & Deployment</div>
+      <div class="exp-text">Model packaging, API design, containerisation with Docker, and deployment on cloud platforms. Building ML systems that work reliably in production, not just notebooks.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-red">❤️</div>
+      <div class="exp-title">Health Tech AI</div>
+      <div class="exp-text">Applying AI to healthcare: disease prediction, symptom analysis, medical image processing, and personalised recommendation systems with strict attention to responsible AI.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon-wrap ei-teal">🎨</div>
+      <div class="exp-title">Full-Stack Development</div>
+      <div class="exp-text">Building the full product: from Flask/Django backends and REST APIs to responsive, accessible frontends — bridging the gap between ML models and end users.</div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section-label" style="margin-bottom:10px">Tech stack</div>
+  <div class="section-title" style="margin-bottom:32px">Skills & Technologies</div>
+  <div class="skills-section">
+    <div class="skill-group">
+      <div class="skill-group-label">Machine Learning</div>
+      <div class="skill-tags">
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>scikit-learn</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>TensorFlow</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>PyTorch</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>XGBoost</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>Keras</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--amber)"></span>OpenCV</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Data & Analytics</div>
+      <div class="skill-tags">
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>Python</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>Pandas</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>NumPy</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>Matplotlib</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>Seaborn</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--accent)"></span>Jupyter</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Web & Deployment</div>
+      <div class="skill-tags">
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>Flask</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>Django</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>FastAPI</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>Docker</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>REST APIs</div>
+        <div class="skill-tag"><span class="skill-dot" style="background:var(--green)"></span>Git</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section-label">Experience</div>
+  <div class="section-title" style="margin-bottom:36px">Career Timeline</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2024 – Present</div>
+      <div class="tl-title">Msc Student Data Science</div>
+      <div class="tl-org">Independent / Open Source</div>
+      <div class="tl-desc">Building MediSense and other open-source AI tools for healthcare. Focusing on responsible, accessible machine learning applications that reach underserved communities.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-year green">2022 – 2024</div>
+      <div class="tl-title">Machine Learning Engineer</div>
+      <div class="tl-org">International AI Research Collaboration</div>
+      <div class="tl-desc">Collaborated on cross-border ML projects spanning predictive analytics, computer vision, and NLP. Developed and shipped production-ready models used by thousands of end users.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot amber"></div>
+      <div class="tl-year amber">2019 – 2022</div>
+      <div class="tl-title">Data Scientist</div>
+      <div class="tl-org">Tech & Healthcare Industry</div>
+      <div class="tl-desc">Applied statistical modelling and early machine learning techniques to real-world datasets. Built dashboards, automated reporting pipelines, and trained my first production classifiers.</div>
+    </div>
+  </div>
+
+  <!-- Quote -->
+  <div class="quote-card">
+    <div class="quote-text">"AI has the potential to transform the way we approach healthcare — making it more personalised, more informed, and accessible to everyone regardless of where they live."</div>
+    <div class="quote-author">— Junaid Khan, Creator of MediSense</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Let's Build Something Together</h2>
+    <p>Whether you have a collaboration idea, research proposal, or just want to connect — I'd love to hear from you.</p>
+    <div class="cta-btns">
+      <a href="/contact" class="btn-primary">
+        Send a Message
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <a href="/" class="btn-outline">Try MediSense</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>MediSense &mdash; Powered by Machine Learning &nbsp;·&nbsp; Not a substitute for professional medical advice</footer>
+</body>
+</html>
